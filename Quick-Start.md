@@ -7,8 +7,8 @@ auto-merging green Dependabot PRs.
 
 This is the free shell. The LLM-backed commands (code review, AI-drafted
 commits, issue triage, and more) are part of
-[cicaid-core](https://github.com/leonarduk/cicaid-core), a private package —
-see [Access to cicaid-core](#access-to-cicaid-core) below.
+[cicaid-pro](https://github.com/leonarduk/cicaid-pro), a private package —
+see [Access to cicaid-pro](#access-to-cicaid-pro) below.
 
 ---
 
@@ -146,7 +146,7 @@ you can call them either way: `cicaid sync-issues` or just `sync-issues`. Use
 | `publish-pr` | Publish a PR from the current branch |
 
 Running any other command name (e.g. `cicaid local-review`) prints a pointer to
-cicaid-core rather than an error — `cicaid --help` always lists the full
+cicaid-pro rather than an error — `cicaid --help` always lists the full
 command set, since the same umbrella CLI is shared with the paid tier.
 
 ---
@@ -213,13 +213,13 @@ for the full flag reference.
 
 ---
 
-## Access to cicaid-core
+## Access to cicaid-pro
 
 The LLM review/triage engine (`local-review`, `pr-review`, `commit-and-push`,
 `triage-issues`, `review-issue`, `create-issue`, `implement-issue-with-aider`,
 `clear-ai-slop-issues`) is the part of cicaid that's actually hard to
 reproduce, and is kept in a private package,
-[cicaid-core](https://github.com/leonarduk/cicaid-core). Contact the
+[cicaid-pro](https://github.com/leonarduk/cicaid-pro). Contact the
 maintainer for access. Once installed alongside the free shell, those commands
 work the same way through the same `cicaid` CLI — no separate binary to learn.
 
@@ -239,10 +239,10 @@ cicaid needs GitHub credentials. Either:
 Run `cicaid --help` to see the available commands. Remember you can also use
 numeric shortcuts: `cicaid 1` is the same as `cicaid sync-issues`.
 
-### A command says it's "part of cicaid-core"
+### A command says it's "part of cicaid-pro"
 
-That command is only available once you install the private cicaid-core
-package — see [Access to cicaid-core](#access-to-cicaid-core) above.
+That command is only available once you install the private cicaid-pro
+package — see [Access to cicaid-pro](#access-to-cicaid-pro) above.
 
 ### `run-ci-checks` runs the wrong checks for my repo
 
