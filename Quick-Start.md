@@ -220,8 +220,11 @@ The LLM review/triage engine (`local-review`, `pr-review`, `commit-and-push`,
 `clear-ai-slop-issues`) is the part of cicaid that's actually hard to
 reproduce, and is kept in a private package,
 [cicaid-pro](https://github.com/leonarduk/cicaid-pro). Contact the
-maintainer for access. Once installed alongside the free shell, those commands
-work the same way through the same `cicaid` CLI — no separate binary to learn.
+maintainer for access. cicaid-pro depends on this free shell rather than
+duplicating it, so install cicaid first, then cicaid-pro on top (see
+cicaid-pro's own README for its install command). Once both are installed,
+those commands work the same way through the same `cicaid` CLI — no separate
+binary to learn.
 
 ---
 
