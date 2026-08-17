@@ -1,25 +1,30 @@
 # Quick Start Guide
 
 Welcome to cicaid! This guide walks you through installing and using cicaid — a
-single CLI that handles the repo automation every leonarduk project needs: issue
-sync, branch checkout, LLM code review, AI-drafted commits, local CI checks, and
-cleanup of stale issues.
+single CLI for the GitHub-plumbing every repo ends up needing: issue sync,
+branch checkout, local CI checks, linking a PR back to its issue, and
+auto-merging green Dependabot PRs.
+
+This is the free shell. The LLM-backed commands (code review, AI-drafted
+commits, issue triage, and more) are part of
+[cicaid-core](https://github.com/leonarduk/cicaid-core), a private package —
+see [Access to cicaid-core](#access-to-cicaid-core) below.
 
 ---
 
 ## What cicaid does
 
-cidaid gives you 15 commands that all auto-detect which GitHub repo you're working
-in from your `origin` remote. No per-repo setup beyond an optional config file for
-local CI checks. Once installed, run `cicaid --help` to see everything.
+cicaid gives you 9 commands that all auto-detect which GitHub repo you're
+working in from your `origin` remote. No per-repo setup beyond an optional
+config file for local CI checks. Once installed, run `cicaid --help` to see
+everything.
 
 | Area | What you can do |
 |---|---|
-| **Issues** | Sync them locally, triage, create, review, or close stale ones |
-| **PRs** | Check out a branch, link issues, auto-merge Dependabot PRs |
-| **Code review** | Get an LLM review of uncommitted changes or an open PR |
+| **Issues** | Sync them locally, keep a changed local file in sync back to GitHub |
+| **PRs** | Check out a branch, link issues, publish a PR, auto-merge Dependabot PRs |
 | **CI** | Run your repo's local check suite |
-| **Git flow** | AI-drafted commits, push, and publish PRs |
+| **Setup** | Scaffold AI review GitHub Actions into a new repo |
 
 ---
 
@@ -32,15 +37,6 @@ local CI checks. Once installed, run `cicaid --help` to see everything.
   `gh auth login` so cicaid can use your credentials. Without it, set a
   `GITHUB_TOKEN` environment variable instead.
 
-For LLM-powered commands (`local-review`, `pr-review`, `commit-and-push`,
-`review-issue`, `create-issue`, `triage-issues`, `clear-ai-slop-issues`):
-
-- **An API key** for your LLM provider. cicaid uses the `DEEPSEEK_API_KEY`
-  environment variable by default for most review commands, and
-  `OPENAI_API_KEY` for `create-issue` and `triage-issues`. Set them in your
-  environment or in a `.env` file at the repo root (requires the `[dotenv]`
-  extra during install).
-
 ---
 
 ## Installation
@@ -49,15 +45,19 @@ Choose one of the following. The first two always point at the latest release.
 
 ### Standard install
 
+<!-- cicaid-version:start -->
 ```bash
 pip install "cicaid-devtools @ https://github.com/leonarduk/cicaid/releases/download/v0.3.0/cicaid_devtools-0.3.0-py3-none-any.whl"
 ```
+<!-- cicaid-version:end -->
 
-### With dotenv support (loads API keys from a `.env` file)
+### With dotenv support (loads `GITHUB_TOKEN` from a `.env` file)
 
+<!-- cicaid-version-dotenv:start -->
 ```bash
 pip install "cicaid-devtools[dotenv] @ https://github.com/leonarduk/cicaid/releases/download/v0.3.0/cicaid_devtools-0.3.0-py3-none-any.whl"
 ```
+<!-- cicaid-version-dotenv:end -->
 
 ### From a specific commit or branch
 
@@ -71,7 +71,7 @@ pip install "cicaid-devtools @ git+https://github.com/leonarduk/cicaid.git@<ref>
 cicaid --help
 ```
 
-You should see a list of all 15 commands with one-line descriptions. If this
+You should see a list of all 9 commands with one-line descriptions. If this
 prints an error, make sure Python 3.11+ is on your `PATH` and the pip install
 completed without errors.
 
@@ -79,8 +79,8 @@ completed without errors.
 
 ## Your first workflow
 
-Here's the typical end-to-end flow from an issue to a merged PR. Run all commands
-from inside your repository.
+Here's a typical end-to-end flow from an issue to a merged PR. Run all
+commands from inside your repository.
 
 ### 1. Sync issues locally
 
@@ -102,27 +102,10 @@ already exists from a previous session).
 
 ### 3. Make your changes
 
-Edit files, add tests, do the work. When you're ready to get feedback:
+Edit files, add tests, do the work, then commit and push as you normally
+would.
 
-### 4. Review your changes with an LLM
-
-```bash
-cicaid local-review
-```
-
-This sends your uncommitted diff to an LLM for review. It checks for bugs, style
-issues, missing tests, and potential improvements — before you commit.
-
-### 5. Commit and push with an AI-drafted message
-
-```bash
-cicaid commit-and-push
-```
-
-This stages all changes, asks the LLM to draft a descriptive commit message, and
-pushes to your branch.
-
-### 6. Publish the pull request
+### 4. Publish the pull request
 
 ```bash
 cicaid publish-pr
@@ -131,7 +114,7 @@ cicaid publish-pr
 Opens the PR creation page with the branch pre-filled. (Tip: `cicaid add-issue-to-pr`
 can link an issue to the PR body automatically.)
 
-### 7. Run local CI checks before requesting review
+### 5. Run local CI checks before requesting review
 
 If your repo has a `.cicaid-checks.toml` file, you can run the same checks CI runs:
 
@@ -153,20 +136,18 @@ you can call them either way: `cicaid sync-issues` or just `sync-issues`. Use
 | Command | What it does |
 |---|---|
 | `sync-issues` | Sync GitHub issues to local `./issues/*.md` files |
-| `create-issue` | Draft and create a new GitHub issue via LLM |
-| `triage-issues` | Triage unmilestoned open issues via LLM |
+| `update-issue` | Update a GitHub issue from a changed `.issue-<id>.md` file |
 | `work-on-issue` | Check out (or create) a branch for an issue |
 | `work-on-pr` | Check out the branch for an open PR |
-| `implement-issue-with-aider` | Extract an issue prompt for use with Aider |
 | `run-ci-checks` | Run the local CI check suite |
-| `local-review` | LLM review of uncommitted local changes |
-| `pr-review` | LLM review of an open PR |
 | `dependabot-auto-merge` | Auto-merge green Dependabot PRs |
-| `review-issue` | Refresh a stale issue with an LLM summary |
+| `setup-review-actions` | Scaffold AI review GitHub Actions into a repo (branch + PR + issue) |
 | `add-issue-to-pr` | Link an issue to its PR |
-| `clear-ai-slop-issues` | Detect and close duplicate/stale/AI-generated issues |
-| `commit-and-push` | Commit with an LLM-drafted message and push |
 | `publish-pr` | Publish a PR from the current branch |
+
+Running any other command name (e.g. `cicaid local-review`) prints a pointer to
+cicaid-core rather than an error — `cicaid --help` always lists the full
+command set, since the same umbrella CLI is shared with the paid tier.
 
 ---
 
@@ -203,32 +184,44 @@ You can define multiple `[[checks]]` blocks with different commands. Each
 | Variable | Used by | Required? |
 |---|---|---|
 | `GITHUB_TOKEN` | All commands that call the GitHub API | Yes, unless `gh auth login` is set up |
-| `DEEPSEEK_API_KEY` | `local-review`, `pr-review`, `commit-and-push`, `review-issue`, `clear-ai-slop-issues` | For LLM features |
-| `OPENAI_API_KEY` | `create-issue`, `triage-issues` | For LLM features |
 
-You can set these directly in your shell, or put them in a `.env` file at your
+You can set this directly in your shell, or put it in a `.env` file at your
 repo root if you installed with the `[dotenv]` extra:
 
 ```bash
 # .env at repo root
 GITHUB_TOKEN=ghp_xxxxxxxxxxxx
-DEEPSEEK_API_KEY=sk-xxxxxxxxxxxx
-OPENAI_API_KEY=sk-xxxxxxxxxxxx
 ```
 
 ---
 
-## PowerShell wrappers
+## Setting up review/quality Actions in a new repo
 
-The [`templates/`](https://github.com/leonarduk/cicaid/tree/main/templates)
-directory in the repo contains example PowerShell wrappers:
+```bash
+cd your-new-repo
+cicaid setup-review-actions                                  # interactive: prompts for CodeQL / Dependency Review / PR lint
+cicaid setup-review-actions --codeql-language python,java     # multi-language repo, no prompt
+cicaid setup-review-actions --no-codeql --no-dependency-review  # skip both, no prompt
+cicaid setup-review-actions --branch-protection               # also protect the default branch
+```
 
-- `j_commit_and_push.ps1` — calls `commit-and-push` with named parameters
-- `k_publish-pr.ps1` — calls `publish-pr` with named parameters
-- `g_run_tests.ps1` — a plain pytest example you can adapt
+Writes `.github/workflows/_ai-pr-review.yml` plus a thin caller workflow per
+selected reviewer, opens a branch and PR with those files, and files a
+tracking issue listing the repo secrets that still need provisioning. See the
+[README](https://github.com/leonarduk/cicaid/blob/main/README.md#setting-up-reviewquality-actions-in-a-new-repo)
+for the full flag reference.
 
-Copy these into a consuming repo and customize them as needed. They are not part
-of the installed package.
+---
+
+## Access to cicaid-core
+
+The LLM review/triage engine (`local-review`, `pr-review`, `commit-and-push`,
+`triage-issues`, `review-issue`, `create-issue`, `implement-issue-with-aider`,
+`clear-ai-slop-issues`) is the part of cicaid that's actually hard to
+reproduce, and is kept in a private package,
+[cicaid-core](https://github.com/leonarduk/cicaid-core). Contact the
+maintainer for access. Once installed alongside the free shell, those commands
+work the same way through the same `cicaid` CLI — no separate binary to learn.
 
 ---
 
@@ -236,7 +229,7 @@ of the installed package.
 
 ### "GITHUB_TOKEN env var not set and 'gh auth token' failed"
 
-cidaid needs GitHub credentials. Either:
+cicaid needs GitHub credentials. Either:
 
 1. Install the GitHub CLI and run `gh auth login`, or
 2. Set `GITHUB_TOKEN` in your environment (or `.env` file with the `[dotenv]` extra)
@@ -246,11 +239,10 @@ cidaid needs GitHub credentials. Either:
 Run `cicaid --help` to see the available commands. Remember you can also use
 numeric shortcuts: `cicaid 1` is the same as `cicaid sync-issues`.
 
-### LLM review commands fail with an API error
+### A command says it's "part of cicaid-core"
 
-Make sure your `DEEPSEEK_API_KEY` or `OPENAI_API_KEY` is set and valid. If using
-a `.env` file, confirm you installed with the `[dotenv]` extra:
-`pip install "cicaid-devtools[dotenv] @ ..."`.
+That command is only available once you install the private cicaid-core
+package — see [Access to cicaid-core](#access-to-cicaid-core) above.
 
 ### `run-ci-checks` runs the wrong checks for my repo
 
@@ -266,7 +258,5 @@ a Python/npm/CDK default that only matches the allotmint project.
   for development and release instructions
 - Browse the [source code](https://github.com/leonarduk/cicaid/tree/main/src/cicaid_devtools)
   to understand how each command works
-- Check the [templates directory](https://github.com/leonarduk/cicaid/tree/main/templates)
-  for example configs and scripts
 - See the [Releases page](https://github.com/leonarduk/cicaid/releases) for
   version history and install commands for older versions
