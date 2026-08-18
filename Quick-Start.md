@@ -24,7 +24,6 @@ everything.
 | **Issues** | Sync them locally, keep a changed local file in sync back to GitHub |
 | **PRs** | Check out a branch, link issues, publish a PR, auto-merge Dependabot PRs |
 | **CI** | Run your repo's local check suite |
-| **Setup** | Scaffold AI review GitHub Actions into a new repo |
 
 ---
 
