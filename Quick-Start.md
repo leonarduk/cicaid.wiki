@@ -14,7 +14,7 @@ see [Access to cicaid-pro](#access-to-cicaid-pro) below.
 
 ## What cicaid does
 
-cicaid gives you 9 commands that all auto-detect which GitHub repo you're
+cicaid gives you 8 commands that all auto-detect which GitHub repo you're
 working in from your `origin` remote. No per-repo setup beyond an optional
 config file for local CI checks. Once installed, run `cicaid --help` to see
 everything.
@@ -71,7 +71,7 @@ pip install "cicaid-devtools @ git+https://github.com/leonarduk/cicaid.git@<ref>
 cicaid --help
 ```
 
-You should see a list of all 9 commands with one-line descriptions. If this
+You should see a list of all 8 commands with one-line descriptions. If this
 prints an error, make sure Python 3.11+ is on your `PATH` and the pip install
 completed without errors.
 
@@ -141,13 +141,15 @@ you can call them either way: `cicaid sync-issues` or just `sync-issues`. Use
 | `work-on-pr` | Check out the branch for an open PR |
 | `run-ci-checks` | Run the local CI check suite |
 | `dependabot-auto-merge` | Auto-merge green Dependabot PRs |
-| `setup-review-actions` | Scaffold AI review GitHub Actions into a repo (branch + PR + issue) |
 | `add-issue-to-pr` | Link an issue to its PR |
 | `publish-pr` | Publish a PR from the current branch |
 
-Running any other command name (e.g. `cicaid local-review`) prints a pointer to
-cicaid-pro rather than an error — `cicaid --help` always lists the full
-command set, since the same umbrella CLI is shared with the paid tier.
+`cicaid --help` only lists commands that are actually installed — 8 here with
+just the free shell, or the full set once cicaid-pro is installed alongside
+it (the same umbrella CLI is shared with the paid tier, which registers its
+own commands at install time). Running a command name that isn't installed
+prints a note that an installed extension package may provide it, rather
+than a raw error.
 
 ---
 
@@ -195,24 +197,6 @@ GITHUB_TOKEN=ghp_xxxxxxxxxxxx
 
 ---
 
-## Setting up review/quality Actions in a new repo
-
-```bash
-cd your-new-repo
-cicaid setup-review-actions                                  # interactive: prompts for CodeQL / Dependency Review / PR lint
-cicaid setup-review-actions --codeql-language python,java     # multi-language repo, no prompt
-cicaid setup-review-actions --no-codeql --no-dependency-review  # skip both, no prompt
-cicaid setup-review-actions --branch-protection               # also protect the default branch
-```
-
-Writes `.github/workflows/_ai-pr-review.yml` plus a thin caller workflow per
-selected reviewer, opens a branch and PR with those files, and files a
-tracking issue listing the repo secrets that still need provisioning. See the
-[README](https://github.com/leonarduk/cicaid/blob/main/README.md#setting-up-reviewquality-actions-in-a-new-repo)
-for the full flag reference.
-
----
-
 ## Access to cicaid-pro
 
 The LLM review/triage engine (`local-review`, `pr-review`, `commit-and-push`,
@@ -225,6 +209,12 @@ duplicating it, so install cicaid first, then cicaid-pro on top (see
 cicaid-pro's own README for its install command). Once both are installed,
 those commands work the same way through the same `cicaid` CLI — no separate
 binary to learn.
+
+`setup-review-actions` (scaffolds AI-review GitHub Actions into a repo) is
+also part of cicaid-pro, not this free shell — it only exists to wire up
+cicaid-pro's own review logic, which never runs without cicaid-pro installed.
+See [cicaid-pro's README](https://github.com/leonarduk/cicaid-pro#setting-up-reviewquality-actions-in-a-new-repo)
+for the full flag reference.
 
 ---
 
