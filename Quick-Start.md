@@ -46,7 +46,7 @@ Choose one of the following. The first two always point at the latest release.
 
 <!-- cicaid-version:start -->
 ```bash
-pip install "cicaid-devtools @ https://github.com/leonarduk/cicaid/releases/download/v0.2.4/cicaid_devtools-0.2.4-py3-none-any.whl"
+pip install "cicaid-devtools @ https://github.com/leonarduk/cicaid/releases/download/v0.3.0/cicaid_devtools-0.3.0-py3-none-any.whl"
 ```
 <!-- cicaid-version:end -->
 
@@ -54,7 +54,7 @@ pip install "cicaid-devtools @ https://github.com/leonarduk/cicaid/releases/down
 
 <!-- cicaid-version-dotenv:start -->
 ```bash
-pip install "cicaid-devtools[dotenv] @ https://github.com/leonarduk/cicaid/releases/download/v0.2.4/cicaid_devtools-0.2.4-py3-none-any.whl"
+pip install "cicaid-devtools[dotenv] @ https://github.com/leonarduk/cicaid/releases/download/v0.3.0/cicaid_devtools-0.3.0-py3-none-any.whl"
 ```
 <!-- cicaid-version-dotenv:end -->
 
