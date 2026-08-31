@@ -14,16 +14,17 @@ see [Access to cicaid-pro](#access-to-cicaid-pro) below.
 
 ## What cicaid does
 
-cicaid gives you 8 commands that all auto-detect which GitHub repo you're
+cicaid gives you 11 commands that all auto-detect which GitHub repo you're
 working in from your `origin` remote. No per-repo setup beyond an optional
 config file for local CI checks. Once installed, run `cicaid --help` to see
-everything.
+everything (grouped the same way as the table below), or browse the full
+[Commands](Commands) reference for flags and examples.
 
 | Area | What you can do |
 |---|---|
 | **Issues** | Sync them locally, keep a changed local file in sync back to GitHub |
-| **PRs** | Check out a branch, link issues, publish a PR, auto-merge Dependabot PRs |
-| **CI** | Run your repo's local check suite |
+| **PRs** | Check out a branch, link issues, publish/merge/rebase a PR, auto-merge Dependabot PRs |
+| **CI & repo tooling** | Run your repo's local check suite, run graphify across multiple repos |
 
 ---
 
@@ -70,9 +71,9 @@ pip install "cicaid-devtools @ git+https://github.com/leonarduk/cicaid.git@<ref>
 cicaid --help
 ```
 
-You should see a list of all 8 commands with one-line descriptions. If this
-prints an error, make sure Python 3.11+ is on your `PATH` and the pip install
-completed without errors.
+You should see a list of all 11 commands, grouped by area, with one-line
+descriptions. If this prints an error, make sure Python 3.11+ is on your
+`PATH` and the pip install completed without errors.
 
 ---
 
@@ -130,20 +131,24 @@ a `.cicaid-checks.toml` to your repo to customize it (see [Configuration](#confi
 
 Every command also installs as a standalone executable (e.g. `sync-issues`), so
 you can call them either way: `cicaid sync-issues` or just `sync-issues`. Use
-`cicaid <command> --help` for detailed flags.
+`cicaid <command> --help` for detailed flags, or see the [Commands](Commands)
+page for the full reference with examples.
 
 | Command | What it does |
 |---|---|
-| `sync-issues` | Sync GitHub issues to local `./issues/*.md` files |
-| `update-issue` | Update a GitHub issue from a changed `.issue-<id>.md` file |
-| `work-on-issue` | Check out (or create) a branch for an issue |
-| `work-on-pr` | Check out the branch for an open PR |
-| `run-ci-checks` | Run the local CI check suite |
-| `dependabot-auto-merge` | Auto-merge green Dependabot PRs |
-| `add-issue-to-pr` | Link an issue to its PR |
-| `publish-pr` | Publish a PR from the current branch |
+| [`sync-issues`](Sync-Issues) | Sync GitHub issues to local `./issues/*.md` files |
+| [`work-on-issue`](Work-On-Issue) | Check out (or create) a branch for an issue |
+| [`update-issue`](Update-Issue) | Update a GitHub issue from a changed `.issue-<id>.md` file |
+| [`work-on-pr`](Work-On-PR) | Check out the branch for an open PR |
+| [`publish-pr`](Publish-PR) | Publish a PR from the current branch |
+| [`add-issue-to-pr`](Add-Issue-To-PR) | Link an issue to its PR |
+| [`dependabot-auto-merge`](Dependabot-Auto-Merge) | Auto-merge green Dependabot PRs |
+| [`update-prs`](Update-PRs) | Bring PR branches up to date with their base (merge or rebase) |
+| [`merge-pr`](Merge-PR) | Merge an open PR |
+| [`run-ci-checks`](Run-CI-Checks) | Run the local CI check suite |
+| [`graphify-repos`](Graphify-Repos) | Run graphify across a configured list of repos |
 
-`cicaid --help` only lists commands that are actually installed — 8 here with
+`cicaid --help` only lists commands that are actually installed — 11 here with
 just the free shell, or the full set once cicaid-pro is installed alongside
 it (the same umbrella CLI is shared with the paid tier, which registers its
 own commands at install time). Running a command name that isn't installed
@@ -246,6 +251,7 @@ a Python/npm/CDK default that only matches the allotmint project.
 
 ## Next steps
 
+- Browse the [Commands](Commands) reference for every command's full flags and examples
 - Read the full [README](https://github.com/leonarduk/cicaid/blob/main/README.md)
   for development and release instructions
 - Browse the [source code](https://github.com/leonarduk/cicaid/tree/main/src/cicaid_devtools)
