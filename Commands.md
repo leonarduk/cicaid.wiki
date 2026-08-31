@@ -10,6 +10,16 @@ All commands auto-detect the current GitHub repo from your `origin` git
 remote, and need a `GITHUB_TOKEN` (or `gh auth login`) unless noted
 otherwise.
 
+> **Version currency:** these pages document [cicaid](https://github.com/leonarduk/cicaid)
+> at `main` (which includes `merge-pr`, `update-prs`, and `graphify-repos` —
+> not yet in a tagged release; the latest published release is
+> [v0.4.0](https://github.com/leonarduk/cicaid/releases/tag/v0.4.0)) and
+> [cicaid-pro](https://github.com/leonarduk/cicaid-pro) at `main` (ahead of
+> its latest tag, v0.13.0). If a command listed here isn't showing up in
+> `cicaid --help`, you're likely on an older release — see
+> [Installation](Quick-Start#installation) for how to install from a specific
+> commit/branch instead of the latest release.
+
 ## Issues
 
 - [sync-issues](Sync-Issues) — pull open GitHub issues into local markdown files
@@ -32,8 +42,19 @@ otherwise.
 
 ## cicaid-pro (private)
 
-`triage-issues`, `review-issue`, `create-issue`, `local-review`, `pr-review`,
-`commit-and-push`, `implement-issue-with-aider`, `clear-ai-slop-issues`, and
-`setup-review-actions` are LLM-backed commands from the private
-[cicaid-pro](https://github.com/leonarduk/cicaid-pro) package — not
-documented here. See [Access to cicaid-pro](Quick-Start#access-to-cicaid-pro).
+LLM-backed commands from the private
+[cicaid-pro](https://github.com/leonarduk/cicaid-pro) package — see
+[Access to cicaid-pro](Quick-Start#access-to-cicaid-pro) for how to get it.
+They share a `--model-source {local,lmstudio,cloud,remote,claude}` flag
+(local Ollama by default) across the board; see each page for the API keys
+its cloud/claude sources need.
+
+- [create-issue](Create-Issue) — draft and create a new GitHub issue
+- [review-issue](Review-Issue) — review and refresh a single GitHub issue
+- [triage-issues](Triage-Issues) — triage open, unmilestoned issues
+- [clear-ai-slop-issues](Clear-AI-Slop-Issues) — detect and close duplicate/stale/mis-filed issues
+- [local-review](Local-Review) — review uncommitted local changes
+- [pr-review](PR-Review) — review an open GitHub PR
+- [commit-and-push](Commit-And-Push) — commit (LLM-drafted message) and push
+- [implement-issue-with-aider](Implement-Issue-With-Aider) — hand an issue off to Aider
+- [setup-review-actions](Setup-Review-Actions) — scaffold AI-review GitHub Actions into a repo
